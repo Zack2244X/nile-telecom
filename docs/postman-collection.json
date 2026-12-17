@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "Nile Telecom API v1",
-    "description": "Complete Postman collection for Nile Telecom Prepaid Portal, NilePay Sandbox, and Isolated Admin Operations.",
+    "name": "Pre-Telecom API v1",
+    "description": "Complete Postman collection for Pre-Telecom Prepaid Portal, NilePay Sandbox, and Isolated Admin Operations.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
