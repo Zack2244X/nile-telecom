@@ -1,5 +1,5 @@
 /**
- * Vercel serverless entry for Nile Telecom.
+ * Vercel serverless entry for Pre-Telecom.
  *
  * Vercel runs this file as a Node.js function: the Express app is built once
  * per warm instance and every request is handed to it. Static frontend files

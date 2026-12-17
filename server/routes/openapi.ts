@@ -3,7 +3,7 @@ import { Router } from 'express';
 export const openApiSpec = {
   openapi: '3.0.3',
   info: {
-    title: 'Nile Telecom API',
+    title: 'Pre-Telecom API',
     version: '1.0.0',
     description:
       'Production-grade prepaid telecom platform API enforcing business rules B1-B8, idempotent NilePay sandbox transactions, and strict RBAC.',
@@ -77,9 +77,9 @@ docsRouter.get('/', (_req, res) => {
 
   res.type('html').send(`<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"/><title>Nile Telecom API Docs</title></head>
+<head><meta charset="utf-8"/><title>Pre-Telecom API Docs</title></head>
 <body style="font-family:system-ui,sans-serif;max-width:980px;margin:40px auto;padding:0 20px;background:#fafaf8;color:#1a1523">
-  <h1 style="color:#5b21b6">Nile Telecom OpenAPI v1.0.0</h1>
+  <h1 style="color:#5b21b6">Pre-Telecom OpenAPI v1.0.0</h1>
   <p>JSON spec available at <a href="/api/v1/docs/openapi.json">/api/v1/docs/openapi.json</a></p>
   <table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #e7e3ef">
     <thead><tr style="background:#f3effa;text-align:left"><th style="padding:10px">Method</th><th style="padding:10px">Endpoint</th><th style="padding:10px">Summary</th></tr></thead>

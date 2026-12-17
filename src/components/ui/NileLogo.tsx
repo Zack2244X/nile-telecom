@@ -21,7 +21,7 @@ export function NileLogo({ compact = false }: { compact?: boolean }) {
       </svg>
       {!compact ? (
         <span className="font-display font-extrabold text-lg tracking-tight text-[var(--text-primary)]">
-          Nile Telecom
+          Pre-Telecom
         </span>
       ) : null}
     </span>

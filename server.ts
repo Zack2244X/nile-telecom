@@ -33,7 +33,7 @@ async function bootstrap() {
   }
 
   app.listen(port, '0.0.0.0', () => {
-    console.log(`Nile Telecom server listening on http://0.0.0.0:${port}`);
+    console.log(`Pre-Telecom server listening on http://0.0.0.0:${port}`);
   });
 }
 

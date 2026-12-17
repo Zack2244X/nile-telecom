@@ -1,7 +1,7 @@
 /**
  * MySQL -> SQLite translation layer.
  *
- * The Nile Telecom application is written against the approved MySQL ERD
+ * The Pre-Telecom application is written against the approved MySQL ERD
  * script (prepaid_telecom, tables T1-T18, MySQL 8.0 dialect). The production
  * database engine for this project is SQLite (single-file, zero-config, works
  * in VS Code and on hosting). Every SQL statement issued by the backend -
