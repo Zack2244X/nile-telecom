@@ -3,12 +3,18 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
   ],
   "functions": {
     "api/index.ts": {
-      "includeFiles": ["db/nile.db", "node_modules/better-sqlite3/**", "node_modules/argon2/**"]
+      "includeFiles": "{db/nile.db,node_modules/better-sqlite3/**,node_modules/argon2/**}"
     }
   }
 }
