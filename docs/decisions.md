@@ -1,0 +1,16 @@
+# Nile Telecom — Technical Decisions Log (Append-Only)
+
+## 2026-12-16 — Initial Architecture & Environment Baseline
+- **Master Prompt SHA-256**: `7a7f161e41aced6c5622658b1d7a1281db7fba05144b26d00a18c326ee304a6c` (`docs/prompt/nile-telecom-master-prompt-v3.3.md`).
+- **Reference SQL Protocol**: The external `prepaid_telecom_full DATA.sql` file was not attached separately in the workspace; all 18 domain tables, relationships, business rules B1–B8, payment methods, transaction statuses, and infrastructure tables (`Audit_Logs`, `Idempotency_Keys`) are defined strictly from `10-technical.md` in the master prompt v3.3.
+- **Node.js Runtime**: Verified `node -v` as `v22.24.0` in the container environment; `.nvmrc` set to `22` and `engines.node >= 22.0.0` (compatible with Node 22/26 LTS on Windows + VS Code).
+- **Single-Port Full-Stack Runtime**: In the AI Studio container preview, Express + Vite middleware run together on port `3000` (`server.ts`) so both `/api/v1/*` and the SPA share the same origin without CORS/proxy splits.
+- **Prisma Version**: Pinned `prisma@6.19.0` and `@prisma/client@6.19.0` (avoiding `8.0.0-rc`) for deterministic SQLite migrations and foreign key enforcement.
+- **Monetary Precision**: All money columns (`Price`, `Amount`, `Default_Unit_Price`, `Extra_Unit_Price`, `Unit_Price_Applied`, `Total_Amount`) are stored as integer **piasters** (`Int`, 1 EGP = 100 piasters) to eliminate IEEE-754 floating-point drift across SQLite and TypeScript.
+- **Session Storage within 20-Table Budget**: Active refresh token session metadata (up to 5 active sessions per account, rotation hashes, reuse-detection `prevTokenHashes`, and `familyId`) are stored inside `Sessions_Json` on `CUSTOMERS` and `EMPLOYEES` to keep the database strictly at the 20-table specification (`18` domain + `2` infrastructure).
+- **SQLite Enforcement**: Custom SQL migration adds `PRAGMA journal_mode=WAL;`, `CHECK` constraints for amounts, statuses, enums, and B1 (`(Subscription_ID IS NOT NULL)` vs `USAGE_CHARGES` trigger/checks), plus partial unique indexes enforcing B3 (`End_Date IS NULL` uniqueness on `NUMBER_ASSIGNMENTS` and `SIM_ASSIGNMENTS`) and triggers enforcing B1/B2/B4.
+- **Charting Wrapper**: Used `apexcharts` directly via a lightweight React ref wrapper component (`ApexChart.tsx`) to maintain full React 19 compatibility without legacy peer-dependency conflicts.
+
+## 2026-12-16 — Session Hint Cookie & Final Verification Gate
+- **Zero-401 Boot Silent Refresh**: Added a non-secret boolean hint cookie `nile_has_session=1` (cleared on logout/revocation) alongside `HttpOnly` `nile_refresh` so `AuthContext` skips unnecessary `/api/v1/auth/refresh` requests for unauthenticated visitors on `/login`, achieving zero `console.error` browser logs while keeping `HttpOnly` refresh token security intact.
+- **Verification Scope**: Confirmed `npm run test` (19/19 unit + API integration tests), `npm run db:backup` + `npm run db:restore` + `npm run seed:check` (`ok: true`), `npm run build`, `npm run lint`, and Chromium E2E across `1440x900` and `375x844` (Arabic RTL + English LTR, Light + Dark modes). Noted in `docs/quality/lighthouse.md` that `lighthouse` CLI is absent in the container, reporting measured Chromium Navigation/FCP, DOM accessibility, and API p95 (`<= 30.7 ms`) instead.

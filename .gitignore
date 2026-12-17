@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-server/
+.zcode-site/
+runtime-data/
+.vercel-test/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+*.db-journal
+*.db-wal
+*.db-shm
+tmp/
